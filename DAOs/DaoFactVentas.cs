@@ -31,6 +31,22 @@ namespace SistemaVentasDW.Worker.DAOs
             return Convert.ToInt32(cmd.ExecuteScalar());
         }
 
+        public void Limpiar()
+        {
+            using var con =
+                conexion.ObtenerConexionDW();
+
+            con.Open();
+
+            string query =
+                "DELETE FROM FactVentas";
+
+            using SqlCommand cmd =
+                new SqlCommand(query, con);
+
+            cmd.ExecuteNonQuery();
+        }
+
         public int CargarDesdeOrigen()
         {
             using var origen =

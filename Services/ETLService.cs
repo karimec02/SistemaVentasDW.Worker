@@ -125,7 +125,7 @@ namespace SistemaVentasDW.Worker.Services
                     detalles.Count);
 
                 // ==========================================
-                // 4. FACTVENTAS
+                // 4. LIMPIAR Y CARGAR FACTVENTAS
                 // ==========================================
 
                 int ventasExistentes =
@@ -135,20 +135,23 @@ namespace SistemaVentasDW.Worker.Services
                     "FactVentas contiene actualmente: {cantidad}",
                     ventasExistentes);
 
-                if (ventasExistentes > 0)
-                {
-                    logger.LogInformation(
-                        "FactVentas ya contiene datos. Se omite la carga para evitar duplicados.");
-                }
-                else
-                {
-                    int cargadas =
-                        daoFactVentas.CargarDesdeOrigen();
+                logger.LogInformation(
+                    "Limpiando FactVentas antes de realizar la carga...");
 
-                    logger.LogInformation(
-                        "Total de ventas cargadas: {cantidad}",
-                        cargadas);
-                }
+                daoFactVentas.Limpiar();
+
+                logger.LogInformation(
+                    "FactVentas limpiada correctamente.");
+
+                logger.LogInformation(
+                    "Iniciando carga de FactVentas...");
+
+                int cargadas =
+                    daoFactVentas.CargarDesdeOrigen();
+
+                logger.LogInformation(
+                    "Total de ventas cargadas: {cantidad}",
+                    cargadas);
 
                 logger.LogInformation("======================================");
                 logger.LogInformation("ETL FINALIZADO");
